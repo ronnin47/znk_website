@@ -14,7 +14,7 @@ const menuSections = [
     items: [
       { label: "Génesis", path: "/genesis" },
       { label: "Dominios", path: "/dominios" },
-      { label: "Ventajas", path: "/ventajas" },
+      { label: "Ventajas y Desventajas", path: "/ventajas" },
       { label: "Capacidades", path: "/capacidades" },
       { label: "Yakuza", path: "/yakuza" },
       { label: "Universo Celeste", path: "/universoCeleste" },
