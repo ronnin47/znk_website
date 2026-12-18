@@ -29,3 +29,27 @@ body {
   width: 100%;
   min-height: 100vh;
 }
+
+
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+
+@keyframes fog {
+  0% {
+    transform: translateX(-3%) translateY(0) scale(1);
+    opacity: .45;
+  }
+  100% {
+    transform: translateX(4%) translateY(-18px) scale(1.12);
+    opacity: .85;
+  }
+}

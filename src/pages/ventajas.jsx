@@ -3,7 +3,7 @@ import { Hero } from "../components/ui/hero";
 import { Section } from "../components/sections/section";
 import { PageContainer } from "../components/ui/pageContainer";
 import { VentajaCard } from "../components/ui/ventajaCard.jsx";
-
+import { useState } from "react";
 import ventajasImage from "../assets/images/heroVentajas.jpg";
 
 
@@ -948,6 +948,43 @@ El jugador podrá repeler los efectos de su pedancia si lo deseara, consumiendo 
 ];
 
 
+
+const [busqueda, setBusqueda] = useState("");
+const [categoriaFiltro, setCategoriaFiltro] = useState("Todas");
+const [tipoFiltro, setTipoFiltro] = useState("Todas");
+
+const todasLasVentajas = [
+  { categoria: "Físicas", datos: ventajasFisicas },
+  { categoria: "Mentales", datos: ventajasMentales },
+  { categoria: "Trasfondos", datos: ventajasTrasfondos },
+  { categoria: "Mágicas", datos: ventajasMagicas },
+  { categoria: "Bizarras", datos: ventajasBizarras },
+].flatMap(({ categoria, datos }) =>
+  datos.map(ventaja => ({ ...ventaja, categoria }))
+);
+
+const busquedaActiva = busqueda.trim() !== "" ||
+  categoriaFiltro !== "Todas" ||
+  tipoFiltro !== "Todas";
+
+const resultadosBusqueda = todasLasVentajas.filter(ventaja => {
+  const texto = busqueda.toLowerCase().trim();
+
+  const coincideTexto =
+    ventaja.nombre.toLowerCase().includes(texto) ||
+    (ventaja.descripcion || "").toLowerCase().includes(texto);
+
+  const coincideCategoria =
+    categoriaFiltro === "Todas" ||
+    ventaja.categoria === categoriaFiltro;
+
+  const coincideTipo =
+    tipoFiltro === "Todas" ||
+    (tipoFiltro === "Ventajas" && ventaja.puntos > 0) ||
+    (tipoFiltro === "Desventajas" && ventaja.puntos < 0);
+
+  return coincideTexto && coincideCategoria && coincideTipo;
+});
   return (
 <main >
       <Hero
@@ -992,19 +1029,33 @@ El jugador podrá repeler los efectos de su pedancia si lo deseara, consumiendo 
                   Existen cinco clasificaciones para estas ventajas y desventajas; físicas, mentales, trasfondos, mágicas y bizarras.
                 </p>
 
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+ <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
   {["Físicas", "Mentales", "Trasfondos", "Mágicas", "Bizarras"].map((categoria) => (
-    <div
+    <a
       key={categoria}
-      className="group rounded-lg border border-violet-400/20 bg-[#252940]/80 px-2 py-4 text-center transition-all hover:border-violet-400/70 hover:bg-violet-500/15"
+      href={`#${categoria.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()}`}
+      className="
+        group rounded-lg border border-violet-400/20
+        bg-[#252940]/80 px-2 py-4 text-center
+        transition-all duration-300
+        hover:border-violet-400/70
+        hover:bg-violet-500/15
+        hover:shadow-[0_0_15px_rgba(167,139,250,0.15)]
+      "
     >
-      <span className="block mb-2 text-xl text-violet-400 drop-shadow-[0_0_6px_#A78BFA]">
+      <span className="
+        mb-2 block text-xl text-violet-400
+        drop-shadow-[0_0_6px_#A78BFA]
+        transition-transform duration-300
+        group-hover:scale-125
+      ">
         ✦
       </span>
+
       <span className="font-semibold text-slate-100">
         {categoria}
       </span>
-    </div>
+    </a>
   ))}
 </div>
               </div>
@@ -1107,14 +1158,211 @@ El jugador podrá repeler los efectos de su pedancia si lo deseara, consumiendo 
 
 
 
+{/* BUSCADOR RÁPIDO */}
+<section className="
+  relative mb-14 overflow-hidden rounded-2xl
+  border border-violet-500/25
+  bg-gradient-to-br from-[#171827] via-[#1b1d30] to-[#11121d]
+  p-5 sm:p-7
+  shadow-[0_12px_35px_rgba(0,0,0,0.3)]
+">
+
+  <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl" />
+
+  <div className="relative">
+
+    {/* ENCABEZADO */}
+    <div className="mb-5">
+      <div className="flex items-center gap-3 mb-2">
+        <span className="text-xl text-violet-400">⌕</span>
+        <h3 className="font-bold uppercase tracking-widest text-violet-200">
+          Buscador de ventajas
+        </h3>
+      </div>
+
+      <p className="text-sm text-slate-400">
+        Encontrá rápidamente ventajas y desventajas entre todas las categorías.
+      </p>
+    </div>
+
+    {/* RESUMEN GENERAL */}
+    <div className="grid grid-cols-3 gap-3 mb-6">
+
+      {/* TOTAL */}
+      <div className="
+        rounded-xl border border-violet-400/20
+        bg-[#111321] p-3 text-center
+      ">
+        <span className="block text-2xl font-black text-violet-300">
+          {todasLasVentajas.length}
+        </span>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          Total
+        </span>
+      </div>
+
+      {/* VENTAJAS */}
+      <div className="
+        rounded-xl border border-emerald-400/20
+        bg-[#111b1b] p-3 text-center
+      ">
+        <span className="block text-2xl font-black text-emerald-400">
+          {todasLasVentajas.filter(v => v.puntos > 0).length}
+        </span>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          Ventajas
+        </span>
+      </div>
+
+      {/* DESVENTAJAS */}
+      <div className="
+        rounded-xl border border-rose-400/20
+        bg-[#1b141c] p-3 text-center
+      ">
+        <span className="block text-2xl font-black text-rose-400">
+          {todasLasVentajas.filter(v => v.puntos < 0).length}
+        </span>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          Desventajas
+        </span>
+      </div>
+
+    </div>
+
+    {/* CAMPO DE BÚSQUEDA */}
+    <div className="relative mb-4">
+      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl text-violet-400">
+        ⌕
+      </span>
+
+      <input
+        type="text"
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+        placeholder="Buscar por nombre o descripción..."
+        className="
+          w-full rounded-xl border border-violet-400/25
+          bg-[#0e101b] py-4 pl-12 pr-12
+          text-sm text-white placeholder:text-slate-500
+          outline-none transition-all
+          focus:border-violet-400/70
+          focus:ring-2 focus:ring-violet-500/15
+        "
+      />
+
+      {busqueda && (
+        <button
+          onClick={() => setBusqueda("")}
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+        >
+          ✕
+        </button>
+      )}
+    </div>
+
+    {/* FILTROS */}
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+      <select
+        value={categoriaFiltro}
+        onChange={(e) => setCategoriaFiltro(e.target.value)}
+        className="
+          rounded-lg border border-violet-400/20
+          bg-[#111321] px-4 py-3
+          text-sm text-slate-200 outline-none
+          focus:border-violet-400/60
+        "
+      >
+        <option value="Todas">Todas las categorías</option>
+        <option value="Físicas">Físicas</option>
+        <option value="Mentales">Mentales</option>
+        <option value="Trasfondos">Trasfondos</option>
+        <option value="Mágicas">Mágicas</option>
+        <option value="Bizarras">Bizarras</option>
+      </select>
+
+      <select
+        value={tipoFiltro}
+        onChange={(e) => setTipoFiltro(e.target.value)}
+        className="
+          rounded-lg border border-violet-400/20
+          bg-[#111321] px-4 py-3
+          text-sm text-slate-200 outline-none
+          focus:border-violet-400/60
+        "
+      >
+        <option value="Todas">Ventajas y desventajas</option>
+        <option value="Ventajas">Solo ventajas</option>
+        <option value="Desventajas">Solo desventajas</option>
+      </select>
+
+    </div>
+
+    {/* RESULTADOS */}
+    <div className="mt-5">
+
+      {busquedaActiva ? (
+        <>
+          <div className="mb-4 flex items-center justify-between border-b border-violet-400/15 pb-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Resultados encontrados
+            </span>
+
+            <span className="font-mono text-sm font-bold text-violet-300">
+              {resultadosBusqueda.length}
+            </span>
+          </div>
+
+          {resultadosBusqueda.length > 0 ? (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {resultadosBusqueda.map((ventaja) => (
+                <div key={`${ventaja.categoria}-${ventaja.nombre}`}>
+                  <div className="mb-2 flex items-center justify-between px-1">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-violet-300">
+                      {ventaja.categoria}
+                    </span>
+                  </div>
+
+                  <VentajaCard ventaja={ventaja} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-xl border border-white/5 bg-black/20 px-4 py-10 text-center">
+              <span className="mb-3 block text-3xl text-slate-600">⌕</span>
+              <p className="font-semibold text-slate-300">
+                No se encontraron coincidencias
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Probá con otro nombre o modificá los filtros.
+              </p>
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="rounded-xl border border-dashed border-violet-400/20 bg-black/10 px-4 py-6 text-center">
+          <p className="text-sm text-slate-400">
+            Escribí el nombre de una ventaja o utilizá los filtros para encontrarla.
+          </p>
+        </div>
+      )}
+
+    </div>
+
+  </div>
+</section>
 
 
-<div className="space-y-14">
+
+{/* Secciones Ventajas y desventajas*/}
+
+
+<div className="space-y-14 pb-14">
 
   {[
     {
       nombre: "Físicas",
-      frase: "Forja tu cuerpo, supera sus límites.",
+      frase: "Forja tu cuerpo, supera tus límites.",
       datos: ventajasFisicas,
       imagen: ventajaFisicaImg
     },
@@ -1145,8 +1393,10 @@ El jugador podrá repeler los efectos de su pedancia si lo deseara, consumiendo 
   ].map((categoria) => (
     <section
       key={categoria.nombre}
+      id={categoria.nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()}
       className="
         group/categoria relative overflow-hidden
+        scroll-mt-24
         rounded-2xl border border-[#a58a50]/25
         bg-[#101015]
         shadow-[0_12px_40px_rgba(0,0,0,0.35)]
