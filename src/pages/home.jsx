@@ -42,7 +42,7 @@ const Home = () => {
   ];
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#080913] text-white selection:bg-violet-500/50">
+   <main className="relative min-h-screen overflow-hidden bg-[#080913] text-white selection:bg-violet-500/50 pt-20">
 
       {/* HERO */}
       <section
