@@ -1,5 +1,6 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ScrollToTop } from './components/ui/ScrollToTop';
 
 import Header from "./components/ui/header";
 import Footer from "./components/ui/footer";
@@ -39,6 +40,9 @@ export const App = () => {
 
   return (
     <BrowserRouter>
+
+      <ScrollToTop />
+
       <div className="min-h-screen flex flex-col">
 
         <Header />
@@ -50,6 +54,7 @@ export const App = () => {
             <Route path="/dominios" element={<Dominios />} />
             <Route path="/ventajas" element={<Ventajas />} />
             <Route path="/capacidades" element={<Capacidades />} />
+            <Route path="/personalidadesUnicas" element={<PersonalidadesUnicas />} />
             <Route path="/fuerzasMagicas" element={<FuerzasMagicas />} />
             <Route path="/estrellasDelDestino" element={<EstrellasDelDestino />} />
             <Route path="/creacionPersonajes" element={<CreacionPersonajes />} />
@@ -66,7 +71,7 @@ export const App = () => {
             <Route path="/neotecnia" element={<Neotecnia />} />
             <Route path="/objetosMagicos" element={<ObjetosMagicos />} />
             <Route path="/razas" element={<Razas />} />
-            <Route path="/personalidadesUnicas" element={<PersonalidadesUnicas />} />
+          
             <Route path="/sistemaCombate" element={<SistemaCombate />} />
             <Route path="/tecnicasEspeciales" element={<TecnicasEspeciales />} />
 
@@ -76,6 +81,7 @@ export const App = () => {
         <Footer />
 
       </div>
+      
     </BrowserRouter>
   );
 };

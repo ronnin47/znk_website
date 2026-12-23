@@ -15,7 +15,8 @@ const menuSections = [
       { label: "Génesis", path: "/genesis" },
       { label: "Dominios", path: "/dominios" },
       { label: "Ventajas y Desventajas", path: "/ventajas" },
-      { label: "Capacidades", path: "/capacidades" },
+      { label: "Capacidades y Entrenamiento", path: "/capacidades" },
+        { label: "Personalidades Únicas", path: "/personalidadesUnicas" },
       { label: "Yakuza", path: "/yakuza" },
       { label: "Universo Celeste", path: "/universoCeleste" },
       { label: "Tierras Inhospitas", path: "/tierrasInhospitas" },
@@ -32,7 +33,7 @@ const menuSections = [
       { label: "Neotecnia", path: "/neotecnia" },
       { label: "Objetos Mágicos", path: "/objetosMagicos" },
       { label: "Razas", path: "/razas" },
-      { label: "Personalidades Únicas", path: "/personalidadesUnicas" },
+    
       { label: "Sistema de Combate", path: "/sistemaCombate" },
        { label: "Técnicas Especiales", path: "/tecnicasEspeciales" },
       
